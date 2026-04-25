@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kachra — Dehradun Solid Waste Documentary Bible</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-deep: #1a3d2b;
+    --green-mid: #2d6a4f;
+    --green-soft: #52b788;
+    --green-pale: #d8f3dc;
+    --green-ghost: #f0faf2;
+    --amber: #e76f51;
+    --amber-pale: #fdf0ec;
+    --blue-soft: #457b9d;
+    --blue-pale: #e8f4fc;
+    --purple-soft: #7b6fa8;
+    --purple-pale: #f0eefb;
+    --gray-ink: #1d2d1f;
+    --gray-mid: #4a5c4e;
+    --gray-soft: #8a9e8d;
+    --gray-line: #dde8de;
+    --gray-bg: #f7faf7;
+    --white: #ffffff;
+    --shadow: 0 2px 12px rgba(26,61,43,0.08);
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--gray-bg);
+    color: var(--gray-ink);
+    line-height: 1.6;
+  }
+
+  /* ─── HEADER ─────────────────────────────────── */
+  .film-header {
+    background: var(--green-deep);
+    padding: 3rem 2.5rem 2rem;
+    color: var(--white);
+  }
+
+  .film-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--green-soft);
+    margin-bottom: 10px;
+  }
+
+  .film-title {
+    font-size: 36px;
+    font-weight: 300;
+    letter-spacing: -.5px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .film-title em {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--green-soft);
+  }
+
+  .film-subtitle {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,.6);
+    margin-bottom: 2rem;
+  }
+
+  .header-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pill {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.12);
+    color: rgba(255,255,255,.8);
+    border: 0.5px solid rgba(255,255,255,.2);
+  }
+
+  /* ─── TABS ────────────────────────────────────── */
+  .tabs-bar {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-line);
+    padding: 0 2.5rem;
+    display: flex;
+    gap: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow);
+  }
+
+  .tab-btn {
+    padding: 14px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-soft);
+    background: none;
+    border: none;
+    border-bottom: 2.5px solid transparent;
+    cursor: pointer;
+    transition: all .15s;
+    white-space: nowrap;
+  }
+
+  .tab-btn:hover { color: var(--green-mid); }
+  .tab-btn.active { color: var(--green-mid); border-bottom-color: var(--green-mid); }
+
+  /* ─── LAYOUT ──────────────────────────────────── */
+  .content { max-width: 880px; margin: 0 auto; padding: 2.5rem 2rem 4rem; }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* ─── SECTION LABELS ─────────────────────────── */
+  .sec-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--gray-soft);
+    margin-bottom: 12px;
+    margin-top: 2rem;
+  }
+
+  .sec-label:first-child { margin-top: 0; }
+
+  /* ─── DIVIDER ─────────────────────────────────── */
+  hr { border: none; border-top: 1px solid var(--gray-line); margin: 2rem 0; }
+
+  /* ─── OVERVIEW CARDS ─────────────────────────── */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+
+  .ov-card {
+    background: var(--white);
+    border: 1px solid var(--gray-line);
+    border-radius: 12px;
+    padding: 16px;
+  }
+
+  .ov-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--gray-soft);
+    margin-bottom: 6px;
+  }
+
+  .ov-value {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-ink);
+    line-height: 1.4;
+  }
+
+  /* ─── SCENE THREAD ────────────────────────────── */
+  .scene-thread { position: relative; }
+
+  .scene-thread::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 0;
+    width: 1.5px;
+    background: var(--gray-line);
+  }
+
+  .scene-block {
+    position: relative;
+    padding-left: 56px;
+    margin-bottom: 2rem;
+  }
+
+  .scene-number {
+    position: absolute;
+    left: 0;
+    top: 18px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 1;
+  }
+
+  .num-intro   { background: var(--green-pale);   color: var(--green-deep); }
+  .num-problem { background: var(--amber-pale);   color: #9b3a1f; }
+  .num-human   { background: var(--purple-pale);  color: var(--purple-soft); }
+  .num-solution{ background: var(--blue-pale);    color: var(--blue-soft); }
+
+  .scene-card {
+    background: var(--white);
+    border: 1px solid var(--gray-line);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .scene-card-header {
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--gray-line);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .scene-tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    flex-shrink: 0;
+  }
+
+  .tag-intro   { background: var(--green-pale);  color: var(--green-mid); }
+  .tag-problem { background: var(--amber-pale);  color: #9b3a1f; }
+  .tag-human   { background: var(--purple-pale); color: var(--purple-soft); }
+  .tag-solution{ background: var(--blue-pale);   color: var(--blue-soft); }
+
+  .scene-timing { font-size: 11px; color: var(--gray-soft); white-space: nowrap; }
+
+  .scene-title-wrap { flex: 1; }
+
+  .scene-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--gray-ink);
+    margin-bottom: 4px;
+  }
+
+  .scene-subtitle {
+    font-size: 12px;
+    color: var(--gray-soft);
+  }
+
+  .scene-card-body { padding: 18px 20px; }
+
+  .hook {
+    font-size: 14px;
+    font-style: italic;
+    color: var(--green-mid);
+    padding: 10px 14px;
+    background: var(--green-ghost);
+    border-left: 3px solid var(--green-soft);
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+
+  .hook-amber {
+    color: #7a3020;
+    background: var(--amber-pale);
+    border-left-color: var(--amber);
+  }
+
+  .hook-purple {
+    color: #4a3a7a;
+    background: var(--purple-pale);
+    border-left-color: var(--purple-soft);
+  }
+
+  .hook-blue {
+    color: #2a5070;
+    background: var(--blue-pale);
+    border-left-color: var(--blue-soft);
+  }
+
+  .scene-desc {
+    font-size: 13.5px;
+    color: var(--gray-mid);
+    line-height: 1.75;
+    margin-bottom: 16px;
+  }
+
+  .scene-desc strong { color: var(--gray-ink); font-weight: 500; }
+
+  /* ─── SHOTS GRID ──────────────────────────────── */
+  .shots-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--gray-soft);
+    margin-bottom: 8px;
+  }
+
+  .shots-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+
+  .shot-item {
+    background: var(--gray-bg);
+    border: 1px solid var(--gray-line);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+
+  .shot-type {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: 3px;
+  }
+
+  .shot-desc {
+    font-size: 12px;
+    color: var(--gray-mid);
+    line-height: 1.4;
+  }
+
+  /* ─── HARMONY NOTE ────────────────────────────── */
+  .harmony-note {
+    background: var(--green-ghost);
+    border: 1px solid var(--green-pale);
+    border-radius: 8px;
+    padding: 10px 13px;
+    font-size: 12px;
+    color: var(--green-mid);
+    line-height: 1.5;
+    margin-top: 4px;
+  }
+
+  .harmony-note strong { font-weight: 600; color: var(--green-deep); }
+
+  /* ─── SCENE CONNECTOR ─────────────────────────── */
+  .connector {
+    text-align: center;
+    font-size: 12px;
+    color: var(--gray-soft);
+    font-style: italic;
+    padding: 6px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-left: 56px;
+  }
+
+  .connector::before,
+  .connector::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gray-line);
+    border-top: 1px dashed var(--gray-line);
+  }
+
+  /* ─── INTERVIEW SECTION ───────────────────────── */
+  .interview-person {
+    background: var(--white);
+    border: 1px solid var(--gray-line);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .ip-header {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--gray-line);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--gray-bg);
+  }
+
+  .ip-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .ip-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gray-ink);
+  }
+
+  .ip-role {
+    font-size: 11px;
+    color: var(--gray-soft);
+    margin-top: 1px;
+  }
+
+  .ip-why {
+    font-size: 11px;
+    color: var(--blue-soft);
+    background: var(--blue-pale);
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-left: auto;
+    font-weight: 500;
+  }
+
+  .ip-body { padding: 14px 18px; }
+
+  .ip-find {
+    font-size: 12px;
+    color: var(--gray-mid);
+    margin-bottom: 12px;
+    line-height: 1.5;
+    padding: 8px 10px;
+    background: var(--blue-pale);
+    border-radius: 6px;
+  }
+
+  .ip-find strong { color: var(--blue-soft); font-weight: 600; }
+
+  .qa-block { margin-bottom: 10px; }
+
+  .q {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-ink);
+    margin-bottom: 4px;
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+  }
+
+  .q-badge {
+    font-size: 9px;
+    font-weight: 700;
+    background: var(--purple-pale);
+    color: var(--purple-soft);
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .a {
+    font-size: 12px;
+    color: var(--gray-soft);
+    line-height: 1.5;
+    padding-left: 28px;
+    font-style: italic;
+  }
+
+  .no-target-note {
+    background: #fffbec;
+    border: 1px solid #f5d76e;
+    border-radius: 8px;
+    padding: 10px 13px;
+    font-size: 12px;
+    color: #7a5c00;
+    line-height: 1.5;
+    margin-top: 4px;
+  }
+
+  /* ─── FACTS ───────────────────────────────────── */
+  .facts-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .fact-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 10px 13px;
+    background: var(--white);
+    border: 1px solid var(--gray-line);
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--gray-mid);
+    line-height: 1.55;
+  }
+
+  .fact-badge {
+    font-size: 9px;
+    font-weight: 700;
+    background: var(--green-pale);
+    color: var(--green-mid);
+    padding: 3px 7px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ─── SOLUTION STEPS ──────────────────────────── */
+  .solution-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .sol-card {
+    background: var(--white);
+    border: 1px solid var(--gray-line);
+    border-radius: 12px;
+    padding: 16px;
+  }
+
+  .sol-icon {
+    font-size: 22px;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .sol-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-ink);
+    margin-bottom: 5px;
+  }
+
+  .sol-desc {
+    font-size: 12px;
+    color: var(--gray-soft);
+    line-height: 1.5;
+  }
+
+  /* ─── SHOOT PLAN ──────────────────────────────── */
+  .day-card {
+    background: var(--white);
+    border: 1px solid var(--gray-line);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .day-header {
+    padding: 14px 18px;
+    background: var(--gray-bg);
+    border-bottom: 1px solid var(--gray-line);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .day-badge {
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--green-pale);
+    color: var(--green-deep);
+    padding: 4px 12px;
+    border-radius: 20px;
+    flex-shrink: 0;
+  }
+
+  .drone-chip {
+    font-size: 10px;
+    font-weight: 600;
+    background: #fff3cd;
+    color: #7a5000;
+    padding: 2px 8px;
+    border-radius: 20px;
+    border: 1px solid #f5d76e;
+  }
+
+  .day-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gray-ink);
+  }
+
+  .day-sub {
+    font-size: 11px;
+    color: var(--gray-soft);
+    margin-top: 2px;
+  }
+
+  .day-body { padding: 16px 18px; }
+
+  .day-slots {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .slot {
+    background: var(--gray-bg);
+    border-radius: 8px;
+    padding: 9px 11px;
+  }
+
+  .slot-time {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--green-mid);
+    margin-bottom: 3px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+
+  .slot-desc {
+    font-size: 12px;
+    color: var(--gray-mid);
+    line-height: 1.4;
+  }
+
+  .tip-box {
+    background: var(--green-ghost);
+    border: 1px solid var(--green-pale);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12px;
+    color: var(--green-mid);
+    line-height: 1.5;
+    margin-top: 12px;
+  }
+
+  /* ─── PRINT ───────────────────────────────────── */
+  @media print {
+    .tabs-bar { position: static; }
+    .panel { display: block !important; page-break-before: always; }
+  }
+
+  @media (max-width: 600px) {
+    .shots-grid, .day-slots, .solution-grid { grid-template-columns: 1fr; }
+    .film-header { padding: 2rem 1.2rem 1.5rem; }
+    .content { padding: 1.5rem 1rem 3rem; }
+    .tabs-bar { padding: 0 1rem; overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── FILM HEADER ─────────────────────────────── -->
+<div class="film-header">
+  <div class="film-eyebrow">Documentary Bible · Dehradun · Solid Waste</div>
+  <div class="film-title">"<em>Mitti Wala Shehar</em>"<br>The City of Soil</div>
+  <div class="film-subtitle">A city that grew. A habit that didn't. One film. Four scenes. One unbroken story.</div>
+  <div class="header-pills">
+    <span class="pill">15 Minutes</span>
+    <span class="pill">4 Scenes</span>
+    <span class="pill">Hindi + English Narration</span>
+    <span class="pill">Sony Camera + Drone</span>
+    <span class="pill">No Political Targeting</span>
+    <span class="pill">Awareness · Facts · Solution</span>
+  </div>
+</div>
+
+<!-- ─── TABS ────────────────────────────────────── -->
+<div class="tabs-bar">
+  <button class="tab-btn active" onclick="show('story', this)">Story & Scenes</button>
+  <button class="tab-btn" onclick="show('interviews', this)">Interview Guide</button>
+  <button class="tab-btn" onclick="show('facts', this)">Facts & Data</button>
+  <button class="tab-btn" onclick="show('shoot', this)">Shoot Plan</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  TAB 1 — STORY & SCENES                        -->
+<!-- ═══════════════════════════════════════════════ -->
+<div id="panel-story" class="panel active">
+<div class="content">
+
+  <!-- narrative spine -->
+  <div class="sec-label">The narrative spine — what makes this one piece</div>
+  <div style="background:var(--white);border:1px solid var(--gray-line);border-radius:14px;padding:18px 20px;margin-bottom:2rem;box-shadow:var(--shadow)">
+    <div style="font-size:15px;font-weight:600;color:var(--gray-ink);margin-bottom:8px">One Morning. One City. One Journey.</div>
+    <div style="font-size:13.5px;color:var(--gray-mid);line-height:1.75">
+      The film opens with <strong style="color:var(--gray-ink)">Dehradun at its most beautiful</strong> — forest, learning institutions, clean lanes, morning mist — and honours what the city genuinely is.
+      Then it asks, quietly: <em>"So why does a city this beautiful have a waste problem no one wants to look at?"</em>
+      From that question, it follows the waste — from home to street to landfill — showing who lives with the consequences.
+      Then it returns to the same city, same streets, same people — and shows that the answer is already here.
+      <br><br>
+      <strong style="color:var(--gray-ink)">The thread that holds all four scenes together</strong> is a single character — a <strong style="color:var(--green-mid)">safai karamchari (sanitation worker)</strong> named Ram — who we meet briefly in Scene 1 working in a clean model ward, see struggling in Scene 2 with overflowing bins, interview in Scene 3 about what his day looks like, and celebrate in Scene 4 for the dignity he deserves. He is not a victim. He is the soul of the city's conscience.
+    </div>
+  </div>
+
+  <!-- SCENE THREAD -->
+  <div class="sec-label">Scene-by-scene breakdown</div>
+  <div class="scene-thread">
+
+    <!-- ── SCENE 1 ───────────────────────────────── -->
+    <div class="scene-block">
+      <div class="scene-number num-intro">1</div>
+      <div class="scene-card">
+        <div class="scene-card-header">
+          <div class="scene-title-wrap">
+            <div class="scene-title">Dehradun — The City That Has Everything</div>
+            <div class="scene-subtitle">Introduction · What this city truly is</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+            <span class="scene-tag tag-intro">Scene 1</span>
+            <span class="scene-timing">0:00 – 3:00</span>
+          </div>
+        </div>
+        <div class="scene-card-body">
+          <div class="hook">"Yeh shehar ki kuch baatein hain jo use dusron se alag banati hain. Aao, pehle unhe jaante hain."<br><span style="font-size:11px;opacity:.7">"This city has qualities that make it unlike any other. Let's know those first."</span></div>
+
+          <div class="scene-desc">
+            Begin in <strong>total silence</strong>. A drone rises over the Doon Valley at dawn — the Himalayas visible in the distance, pine and sal forests below, mist still in the valleys. Then the city wakes: children walking to school near the <strong>Forest Research Institute</strong>, the iconic FRI building in golden morning light, students cycling to Doon School, the Survey of India campus in its green serenity. A brief montage of what Dehradun genuinely is — an education city, a mountain city, a city that has always valued clean living and learning.
+            <br><br>
+            Then — a single shot of a safai karamchari, Ram, beginning his morning round in a clean, well-maintained lane. He waves at a shopkeeper. The shopkeeper waves back. A segregated bin — wet and dry, labelled, not overflowing. A collection vehicle arriving on time. <strong>This exists. Right here.</strong>
+            <br><br>
+            Narration: "Dehradun entered India's top 100 cleanest cities for the first time. Communities here have shown that 95% source segregation is possible. The Waste Warriors have collected and recycled over 304 metric tonnes of dry waste — right here. This city knows how to do it. Parts of it already are."
+          </div>
+
+          <div class="shots-label">Key shots</div>
+          <div class="shots-grid">
+            <div class="shot-item">
+              <div class="shot-type">Drone · Golden Hour</div>
+              <div class="shot-desc">Doon Valley at 5:30 AM — Himalayas, mist, forest canopy. The city at its most beautiful self</div>
+            </div>
+            <div class="shot-item">
+              <div class="shot-type">Cinematic Ground</div>
+              <div class="shot-desc">FRI building facade, children to school, Survey of India campus — the city's identity shots</div>
+            </div>
+            <div class="shot-item">
+              <div class="shot-type">Contrast · Hope Shot</div>
+              <div class="shot-desc">A model ward lane — segregated bins, clean pavement, Ram (our worker) on his morning round</div>
+            </div>
+            <div class="shot-item">
+              <div class="shot-type">Detail Insert</div>
+              <div class="shot-desc">A labelled wet/dry bin — clean, used correctly. Collection vehicle arriving on time. Residents smiling</div>
+            </div>
+          </div>
+
+          <div class="harmony-note">
+            <strong>Harmony note:</strong> Scene 1 ends on Ram's face — smiling, at work, in a clean lane. The narration says: "But outside this lane… the city tells a different story." We cut to Scene 2 on his face changing — the same man, a different street. The audience follows him, not a jump cut.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="connector">↓ "But outside this lane… the city tells a different story" — Ram walks to his next stop</div>
+
+    <!-- ── SCENE 2 ───────────────────────────────── -->
+    <div class="scene-block">
+      <div class="scene-number num-problem">2</div>
+      <div class="scene-card">
+        <div class="scene-card-header">
+          <div class="scene-title-wrap">
+            <div class="scene-title">The Weight of 450 Tonnes</div>
+            <div class="scene-subtitle">The Problem · What is actually happening in Dehradun</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+            <span class="scene-tag tag-problem">Scene 2</span>
+            <span class="scene-timing">3:00 – 6:30</span>
+          </div>
+        </div>
+        <div class="scene-card-body">
+          <div class="hook hook-amber">"Dehradun har roz 450 metric tonne kachra paida karta hai. Lekin iska sirf 27% hi process hota hai. Baaki kahan jaata hai?"<br><span style="font-size:11px;opacity:.7">"Dehradun generates 450 metric tonnes of waste every day. Only 27% is processed. Where does the rest go?"</span></div>
+
+          <div class="scene-desc">
+            Ram walks from his clean ward into the next street. <strong>The contrast hits immediately.</strong> An overflowing bin outside a colony gate — garbage piled beside it, on the pavement, across the gutter. We show this without dramatisation — just the camera, steady, letting the reality speak.
+            <br><br>
+            A mandi (vegetable market) where organic waste rots in the open. A nali (drain) choked with plastic. A child stepping over garbage to reach her school. These are real streets, real mornings.
+            <br><br>
+            Then — the destination. A drone approaches <strong>Shishambara</strong>: a mountain of waste on the banks of the Asan River. <strong>5 lakh metric tonnes</strong> sitting unprocessed. The plant was built to handle 300 tonnes per day — 450 arrives every day. Fires burn spontaneously. Leachate seeps toward the river. The drone pulls back slowly to show the scale — the landfill, the river, the city that sent this waste here, all in one frame.
+            <br><br>
+            Data cards appear cleanly on screen — not dramatic, just honest: door-to-door collection dropped from 97% to 48% in one year. Waste processing from 79% to 27%. Of 100 wards, 40 have <em>zero</em> waste collection services. Over 50 tonnes sits uncollected on Dehradun's streets every single day.
+          </div>
+
+          <div class="shots-label">Key shots</div>
+          <div class="shots-grid">
+            <div class="shot-item">
+              <div class="shot-type">Continuity Shot</div>
+              <div class="shot-desc">Ram walking from clean ward into a chaotic street — one continuous camera move. No cut.</div>
+            </div>
+            <div class="shot-item">
+              <div class="shot-type">Street Level</div>
+              <div class="shot-desc">Overflowing bin + resident placing bag beside it helplessly. Steady tripod. Let the moment breathe.</div>
+            </div>
+            <div class="shot-item">
+              <div class="shot-type">Drone · Shishambara</div>
+              <div class="shot-desc">The landfill mountain from above — slow rotate at 60m, then drift toward Asan River to show proximity</div>
+            </div>
+            <div class="shot-item">
+              <div class="shot-type">Ground · Landfill</div>
+              <div class="shot-desc">Ram at the base of Shishambara — the scale makes him tiny. Hold for 4 seconds. No narration.</div>
+            </div>
+            <div class="shot-item">
+              <div class="shot-type">Data Graphic</div>
+              <div class="shot-desc">Clean on-screen typography — 450T daily / 27% processed / 5 lakh MT unprocessed. No music spike.</div>
+            </div>
+            <div class="shot-item">
+              <div class="shot-type">Detail</div>
+              <div class="shot-desc">Plastic in drain — water blocked, mosquitoes. Spontaneous fire at landfill edge. Leachate in soil.</div>
+            </div>
+          </div>
+
+          <div class="harmony-note">
+            <strong>Harmony note:</strong> This scene ends with Ram standing at the landfill — looking at the mountain in silence. Narration: "He picks up what we throw. And this is where it comes." He turns and walks back into the city. We follow him into Scene 3 — back to the people, back to the cost.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="connector">↓ Ram walks back into the city — and into the lives of people living with this reality</div>
+
+    <!-- ── SCENE 3 ───────────────────────────────── -->
+    <div class="scene-block">
+      <div class="scene-number num-human">3</div>
+      <div class="scene-card">
+        <div class="scene-card-header">
+          <div class="scene-title-wrap">
+            <div class="scene-title">The People Who Live With It</div>
+            <div class="scene-subtitle">Human Impact · Interviews · Real voices, real cost</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+            <span class="scene-tag tag-human">Scene 3</span>
+            <span class="scene-timing">6:30 – 10:30</span>
+          </div>
+        </div>
+        <div class="scene-card-body">
+          <div class="hook hook-purple">"Kachra sirf sadak par nahi hota. Woh logon ke ghar mein, unke bachon mein, unke sapnon mein hota hai."<br><span style="font-size:11px;opacity:.7">"Waste doesn't only sit on the street. It sits in people's homes, in their children, in their dreams."</span></div>
+
+          <div class="scene-desc">
+            This is the heart of the film. We sit with five real people — no staging, no dramatic lighting, just natural conversation in their actual environment. Ram is one of them. The interviews are <strong>woven together</strong>, not shown back-to-back. Between each interview, we cut to a shot of the waste reality they just described — confirming with the eyes what the ears just heard.
+            <br><br>
+            The question framework is the same across all interviews but the answers are unique. We never ask anyone to blame anyone. We ask them to <strong>describe their day, their body, their worry</strong>. The politics stay invisible. The humanity stays central.
+          </div>
+
+          <div class="sec-label" style="margin-top:0">Interview guide — see Interview Guide tab for full Q&A</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px">
+            <div style="background:var(--purple-pale);border-radius:8px;padding:10px;text-align:center;font-size:12px;color:var(--purple-soft);font-weight:500">Ram<br><span style="font-weight:400;font-size:11px">Safai Karamchari</span></div>
+            <div style="background:var(--purple-pale);border-radius:8px;padding:10px;text-align:center;font-size:12px;color:var(--purple-soft);font-weight:500">Sunita Ji<br><span style="font-weight:400;font-size:11px">Resident / Mother</span></div>
+            <div style="background:var(--purple-pale);border-radius:8px;padding:10px;text-align:center;font-size:12px;color:var(--purple-soft);font-weight:500">Ragpicker<br><span style="font-weight:400;font-size:11px">Informal Worker</span></div>
+            <div style="background:var(--purple-pale);border-radius:8px;padding:10px;text-align:center;font-size:12px;color:var(--purple-soft);font-weight:500">Shopkeeper<br><span style="font-weight:400;font-size:11px">Paltan Bazaar</span></div>
+            <div style="background:var(--purple-pale);border-radius:8px;padding:10px;text-align:center;font-size:12px;color:var(--purple-soft);font-weight:500">Landfill Operator<br><span style="font-weight:400;font-size:11px">Shishambara Plant</span></div>
+          </div>
+
+          <div class="shots-label">Key shots in this scene</div>
+          <div class="shots-grid">
+            <div class="shot-item">
+              <div class="shot-type">Interview Setup</div>
+              <div class="shot-desc">All interviews in natural light, on-location. No chairs brought in. Sit where they sit.</div>
+            </div>
+            <div class="shot-item">
+              <div class="shot-type">B-Roll Between</div>
+              <div class="shot-desc">After each interview clip — a shot confirming what they described. Hands. Streets. Garbage. Faces.</div>
+            </div>
+            <div class="shot-item">
+              <div class="shot-type">Close-Up Language</div>
+              <div class="shot-desc">Hands sorting waste. A child near a garbage pile. A shopkeeper sweeping — again. These speak louder than words.</div>
+            </div>
+            <div class="shot-item">
+              <div class="shot-type">Ram's Hands</div>
+              <div class="shot-desc">Close-up of Ram's hands — sorting, working, picking. No gloves. The image that stays with the viewer.</div>
+            </div>
+          </div>
+
+          <div class="harmony-note">
+            <strong>Harmony note:</strong> Scene 3 ends with Ram looking directly at the camera — not with sadness, but with quiet dignity. He says one line: "Main roz karta hoon. Aap ek baar karo." ("I do this every day. You do it once.") He smiles. Cut to black. One second of silence. Then Scene 4 begins.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="connector">↓ Ram's line lands. One second of silence. Then — morning light. The same city. A different choice.</div>
+
+    <!-- ── SCENE 4 ───────────────────────────────── -->
+    <div class="scene-block">
+      <div class="scene-number num-solution">4</div>
+      <div class="scene-card">
+        <div class="scene-card-header">
+          <div class="scene-title-wrap">
+            <div class="scene-title">The Answer Is Already Here</div>
+            <div class="scene-subtitle">Solutions · Steps · Closing shot</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+            <span class="scene-tag tag-solution">Scene 4</span>
+            <span class="scene-timing">10:30 – 15:00</span>
+          </div>
+        </div>
+        <div class="scene-card-body">
+          <div class="hook hook-blue">"Koi naya shehar nahi banana. Koi naya system nahi laana. Bas woh karna — jo Dehradun ke kuch logon ne pehle se shuru kar diya hai."<br><span style="font-size:11px;opacity:.7">"No new city needed. No new system needed. Just do what some people in Dehradun have already begun."</span></div>
+
+          <div class="scene-desc">
+            This scene is built in three layers — <strong>what already works, what individuals can do, and what a cleaner Dehradun looks and feels like.</strong>
+            <br><br>
+            <strong>Layer 1 — What Already Works (2 minutes):</strong> We visit the <strong>Waste Warriors Model Ward</strong> in Nathuawala. Clean street. On-time collection. Labelled bins. Women waste workers in uniform — respected, employed, earning. The composting unit turning vegetable waste into dark, rich soil. A Material Recovery Facility where dry waste becomes income, not garbage. The segregation rate in this ward went from 20% to 95% in one year. Three tonnes diverted from Shishambara every single day.
+            <br><br>
+            <strong>Layer 2 — What You Can Do (1.5 minutes):</strong> Simple, visual, non-preachy. We show the steps through hands — not instructions, but <em>actions</em>. A family separating wet and dry waste in the kitchen. A child composting in a small pot on a balcony. A shopkeeper placing his waste in the right bin before a collection vehicle arrives. Each action shown, not told.
+            <br><br>
+            <strong>Layer 3 — The Closing Shot (1 minute):</strong> Ram, our safai karamchari, in his clean ward at the end of his morning round. He washes his hands at a tap. He sits on a step. He looks out at the clean lane. Birdsong. A child runs past. The camera slowly pulls back — the lane, the street, the city, the valley, the Himalayas. The film ends on the same drone shot it opened on. But this time — the narration says: "Yeh shehar chhota nahi hai. Sirf ek aadat badlani hai." (This city is not small. Only one habit needs to change.) Fade to black. Three lines on screen: <strong>Kachra alag karo. Safai karamchari ka samman karo. Apna shehar bachao.</strong>
+          </div>
+
+          <div class="shots-label">Key shots</div>
+          <div class="shots-grid">
+            <div class="shot-item">
+              <div class="shot-type">Model Ward</div>
+              <div class="shot-desc">Clean lane, on-time collection vehicle, labelled bins — the proof that it works</div>
+            </div>
+            <div class="shot-item">
+              <div class="shot-type">Worker Dignity</div>
+              <div class="shot-desc">Women waste workers in uniform — smiling, working with tools, paid fairly. No pity framing.</div>
+            </div>
+            <div class="shot-item">
+              <div class="shot-type">Compost Cycle</div>
+              <div class="shot-desc">Organic waste goes in → dark rich compost soil comes out → plant grows in it. The full loop.</div>
+            </div>
+            <div class="shot-item">
+              <div class="shot-type">Hands Sequence</div>
+              <div class="shot-desc">Family separating waste — kitchen, two bins, no words needed. Child composting on a balcony.</div>
+            </div>
+            <div class="shot-item">
+              <div class="shot-type">Ram's Closing Shot</div>
+              <div class="shot-desc">Ram washes hands, sits on a step, looks at his clean lane. Hold 5 seconds. Birdsong audible.</div>
+            </div>
+            <div class="shot-item">
+              <div class="shot-type">Drone Closing</div>
+              <div class="shot-desc">Mirror of the opening drone — Doon Valley, Himalayas, morning light. The city as it could always be.</div>
+            </div>
+          </div>
+
+          <div class="harmony-note">
+            <strong>The closing 30 seconds — shoot this with care.</strong> No narration. No music build. Just the drone rising over the valley, birdsong, and three lines on screen in clean white typography on a dark fade: <em>Kachra alag karo. Safai karamchari ka samman karo. Apna shehar bachao.</em> Hold 8 seconds. Fade to black. Film ends.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end scene-thread -->
+</div>
+</div><!-- end story panel -->
+
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  TAB 2 — INTERVIEW GUIDE                       -->
+<!-- ═══════════════════════════════════════════════ -->
+<div id="panel-interviews" class="panel">
+<div class="content">
+
+  <div class="no-target-note" style="margin-bottom:1.5rem">
+    <strong>Golden rule for all interviews:</strong> Never ask "why isn't the government doing X?" or "who is responsible for this problem?" Instead, ask people to describe their <em>own experience</em> — their day, their body, their worry, their hope. The truth will surface without targeting anyone. Let the facts on screen do the confronting.
+  </div>
+
+  <!-- PERSON 1: RAM -->
+  <div class="interview-person">
+    <div class="ip-header">
+      <div class="ip-avatar" style="background:#d8f3dc">🧹</div>
+      <div>
+        <div class="ip-name">Ram (or similar name) — Safai Karamchari</div>
+        <div class="ip-role">Municipal sanitation worker · Appears in Scenes 1, 2, 3 & 4</div>
+      </div>
+      <span class="ip-why">Spine of the film</span>
+    </div>
+    <div class="ip-body">
+      <div class="ip-find"><strong>Where to find:</strong> Report to any ward's morning garbage collection vehicle at 5:30–6:00 AM. Introduce yourself and the NGO before shoot day — spend one morning with him first, let him know you respect his work. He must feel like the hero of the film, not a subject of pity.</div>
+
+      <div class="qa-block">
+        <div class="q"><span class="q-badge">Q1</span> Subah kitne baje uthte ho aur apna din kaise shuru karte ho?</div>
+        <div class="a">Expected: He wakes at 4–5 AM, starts rounds by 6. Describes the route, the weight of the bags, the lack of gloves. Let him talk without interrupting.</div>
+      </div>
+      <div class="qa-block">
+        <div class="q"><span class="q-badge">Q2</span> Jab log waste segregate karke dete hain, toh aapka kaam kaisa lagta hai? Aur jab mixed waste milta hai?</div>
+        <div class="a">Expected: A genuine smile when he describes segregated waste — "kaam aasaan ho jaata hai." And a quiet frustration (not anger) when waste is mixed — "sab ek hi jagah jaata hai phir." This is your most powerful interview moment.</div>
+      </div>
+      <div class="qa-block">
+        <div class="q"><span class="q-badge">Q3</span> Is kaam mein jo sabse mushkil cheez hai, woh kya hai?</div>
+        <div class="a">Expected: No gloves. No protection. Skin problems. The smell. But also — the invisibility. "Log dekhte nahi hain humein." (People don't see us.) Do not prompt this. Let it come.</div>
+      </div>
+      <div class="qa-block">
+        <div class="q"><span class="q-badge">Q4</span> Agar Dehradun ke log ek cheez kar sakein jo aapka kaam aasaan kar de — woh kya hogi?</div>
+        <div class="a">Expected: "Geela aur sukha alag rakhein." (Keep wet and dry separate.) Simple. Direct. This is your Scene 3 closing line.</div>
+      </div>
+      <div class="qa-block">
+        <div class="q"><span class="q-badge">Q5 (Closing line)</span> Aap is shehar ke liye kya chahte hain?</div>
+        <div class="a">Expected: Something quiet and dignified — "clean rahe," "bachon ke liye saaf ho." This is your emotional closing beat for Scene 3.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSON 2: RESIDENT MOTHER -->
+  <div class="interview-person">
+    <div class="ip-header">
+      <div class="ip-avatar" style="background:#fdf0ec">👩</div>
+      <div>
+        <div class="ip-name">Sunita Ji (or similar) — Resident / Mother</div>
+        <div class="ip-role">Lives near an area with irregular waste collection · Scene 3</div>
+      </div>
+      <span class="ip-why">Human cost</span>
+    </div>
+    <div class="ip-body">
+      <div class="ip-find"><strong>Where to find:</strong> A residential colony near Paltan Bazaar, Bindal river area, or any area with persistent garbage issues. Approach through a local RWA (Resident Welfare Association) president. A mother with young children is ideal — her perspective on children's health near waste is the most direct emotional truth in the film.</div>
+
+      <div class="qa-block">
+        <div class="q"><span class="q-badge">Q1</span> Aapke ghar ke bahar ke haalat kaisi hain waste ke mamle mein?</div>
+        <div class="a">Expected: Describes the bin that's been overflowing for days, the smell, the flies, the mosquitoes. Let her show you on camera if possible — walk with her.</div>
+      </div>
+      <div class="qa-block">
+        <div class="q"><span class="q-badge">Q2</span> Aapke bachon ko kya problems aati hain? Koi beemari, koi takleef?</div>
+        <div class="a">Expected: Skin rashes, stomach problems, mosquito bites. She may mention dengue or diarrhea. Do not prompt health details — let her lead. This is not about medical diagnosis, it's about lived experience.</div>
+      </div>
+      <div class="qa-block">
+        <div class="q"><span class="q-badge">Q3</span> Aap khud kya karte hain waste ke baare mein? Ghar mein segregate karte hain?</div>
+        <div class="a">Expected: Honest answer — may or may not segregate. If she doesn't, she'll say "koi lete nahi toh kya faayda?" (No one picks it up separately, so what's the use?) This is your most important systemic insight — the behaviour and the system are linked. Do not make her feel judged.</div>
+      </div>
+      <div class="qa-block">
+        <div class="q"><span class="q-badge">Q4</span> Agar collection regular ho aur kachra sahi se utha jaaye — kya aap segregate karenge?</div>
+        <div class="a">Expected: "Haan, bilkul." (Yes, absolutely.) This reveals that citizens are willing — the system needs to meet them halfway.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSON 3: RAGPICKER -->
+  <div class="interview-person">
+    <div class="ip-header">
+      <div class="ip-avatar" style="background:#f0eefb">♻️</div>
+      <div>
+        <div class="ip-name">Informal Ragpicker / Waste Picker</div>
+        <div class="ip-role">Works the streets and landfill for recyclables · Scene 3</div>
+      </div>
+      <span class="ip-why">Invisible system</span>
+    </div>
+    <div class="ip-body">
+      <div class="ip-find"><strong>Where to find:</strong> At Shishambara landfill edges early morning, or at Kargi Chowk transfer point, or around Paltan Bazaar after market hours. Approach through Waste Warriors Society — they have formal relationships with several waste pickers and can connect you with someone willing to be on camera. This person must be approached with dignity and their consent must be clear.</div>
+
+      <div class="qa-block">
+        <div class="q"><span class="q-badge">Q1</span> Aap roz kitna kama lete hain is kaam se?</div>
+        <div class="a">Expected: ₹100–300/day depending on market rates for recyclables. Some days nothing if waste is too mixed to sort. The economic precariousness is the story — told through their voice, not through statistics.</div>
+      </div>
+      <div class="qa-block">
+        <div class="q"><span class="q-badge">Q2</span> Kaunsa kachra sabse zyada milta hai? Kaunsa kaam aata hai, kaunsa nahi?</div>
+        <div class="a">Expected: Plastic, glass, metal = sellable. Mixed wet-dry = useless to them. They know intuitively what segregation means because their livelihood depends on it. This is a powerful, organic case for segregation without anyone lecturing the audience.</div>
+      </div>
+      <div class="qa-block">
+        <div class="q"><span class="q-badge">Q3</span> Kya kabhi aapko koi takleef hui is kaam ki wajah se — health ya aur kuch?</div>
+        <div class="a">Expected: Cuts from sharp objects, skin problems, breathing issues near burning waste. Be gentle with this question. If they are uncomfortable, move on. Their physical reality is already visible on screen.</div>
+      </div>
+      <div class="qa-block">
+        <div class="q"><span class="q-badge">Q4</span> Agar log ghar se hi kachra alag karke dein — aapke liye kya badlega?</div>
+        <div class="a">Expected: "Kaam aasaan ho jaayega, aur kamaai bhi zyada." (Work becomes easier, and earnings increase too.) This is your economic case for segregation — told from the ground up.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSON 4: SHOPKEEPER -->
+  <div class="interview-person">
+    <div class="ip-header">
+      <div class="ip-avatar" style="background:#faeeda">🏪</div>
+      <div>
+        <div class="ip-name">Local Shopkeeper — Paltan Bazaar or Rajpur Road</div>
+        <div class="ip-role">Daily waste reality in commercial area · Scene 3</div>
+      </div>
+      <span class="ip-why">Commercial reality</span>
+    </div>
+    <div class="ip-body">
+      <div class="ip-find"><strong>Where to find:</strong> Any established shopkeeper near Paltan Bazaar, Clock Tower, or Rajpur Road who has been there 10+ years. A chai wala, a hardware shop owner, or a pharmacy owner — someone who opens early and sees the morning garbage situation daily. Approach directly — they are usually willing to talk.</div>
+
+      <div class="qa-block">
+        <div class="q"><span class="q-badge">Q1</span> Subah dukan kholte waqt pehla kaam kya hota hai?</div>
+        <div class="a">Expected: "Pehle sadak saaf karo, jo raat ko dusron ne feka hai woh hataao." (First clean the street, remove what others threw last night.) This single answer shows the daily cost without any dramatisation.</div>
+      </div>
+      <div class="qa-block">
+        <div class="q"><span class="q-badge">Q2</span> Yeh problem pehle bhi thi? Ya kuch saalon mein badhi hai?</div>
+        <div class="a">Expected: "Pehle itna nahi tha. Shehar bada hua, kachra bhi bada hua. Par collection ka system wahi raha." (Earlier it wasn't this bad. The city grew, the waste grew. But the collection system stayed the same.) This is your organic historical context.</div>
+      </div>
+      <div class="qa-block">
+        <div class="q"><span class="q-badge">Q3</span> Kya aap apna kachra alag karte hain?</div>
+        <div class="a">Expected: Honest mixed answer — some do, some don't. Those who don't will often say "collection vehicle sahi time par aata nahi." Accept this without judgement. It's the same systemic truth.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSON 5: LANDFILL OPERATOR -->
+  <div class="interview-person">
+    <div class="ip-header">
+      <div class="ip-avatar" style="background:#e8f4fc">🏭</div>
+      <div>
+        <div class="ip-name">Worker / Operator at Shishambara — NOT a senior official</div>
+        <div class="ip-role">On-ground staff at the waste processing plant · Scene 3</div>
+      </div>
+      <span class="ip-why">System reality</span>
+    </div>
+    <div class="ip-body">
+      <div class="ip-find"><strong>Where to find:</strong> A ground-level worker at Shishambara — someone who operates machinery or manages incoming waste. Not a senior manager or government official. The goal is to hear what the system looks like from someone working inside it, without any political exposure. Approach through the NGO's contacts or through Nagar Nigam's waste management contractor NACOF.</div>
+
+      <div class="no-target-note" style="margin-bottom:10px">Do not ask this person about policy, government decisions, or responsibility. Only ask about what they see and do every day. If they volunteer political opinions, do not include those clips in the edit.</div>
+
+      <div class="qa-block">
+        <div class="q"><span class="q-badge">Q1</span> Yahan roz kitna kachra aata hai, aur kaise aata hai — alag ya sab mila hua?</div>
+        <div class="a">Expected: "Sab mila hua aata hai — geela, sukha, sab ek saath." (Everything comes mixed — wet, dry, all together.) This is the plant's fundamental problem explained from inside.</div>
+      </div>
+      <div class="qa-block">
+        <div class="q"><span class="q-badge">Q2</span> Agar kachra alag alag aaye — ghar se hi segregated — toh kya yahan kaam alag hoga?</div>
+        <div class="a">Expected: "Bahut alag hoga. Tab hum use sahi se process kar sakte hain, recycle kar sakte hain." (Very different. Then we can process it properly, recycle it.) This is your technical case for segregation, delivered from inside the system.</div>
+      </div>
+      <div class="qa-block">
+        <div class="q"><span class="q-badge">Q3</span> Is jagah kaam karna kaisa lagta hai?</div>
+        <div class="a">Expected: A real, honest, human answer. May describe the smell, the difficulty, the pride in doing necessary work. Let it be what it is.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div><!-- end interviews panel -->
+
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  TAB 3 — FACTS & DATA                          -->
+<!-- ═══════════════════════════════════════════════ -->
+<div id="panel-facts" class="panel">
+<div class="content">
+
+  <div class="sec-label">Dehradun-specific facts — use in narration and on-screen graphics</div>
+  <div class="facts-list">
+    <div class="fact-item"><span class="fact-badge">F1</span>Dehradun generates approximately <strong>450 metric tonnes of solid waste every single day</strong> — but the Shishambara processing plant was built for only 300 tonnes per day</div>
+    <div class="fact-item"><span class="fact-badge">F2</span>The Shishambara landfill currently holds <strong>5 lakh metric tonnes of unprocessed garbage</strong> — a growing mountain confirmed by an IIT Roorkee report submitted to the government</div>
+    <div class="fact-item"><span class="fact-badge">F3</span>Door-to-door waste collection collapsed from <strong>97% in 2023 to just 48% in 2024–25</strong> — Swachh Survekshan official data</div>
+    <div class="fact-item"><span class="fact-badge">F4</span>Waste processing rate fell from <strong>79% to just 27%</strong> in a single year — meaning 3 out of every 4 tonnes of waste now goes unprocessed</div>
+    <div class="fact-item"><span class="fact-badge">F5</span>Of Dehradun's 100 wards, <strong>40 have zero waste collection services</strong> — added in 2018, they have never received any municipal waste management</div>
+    <div class="fact-item"><span class="fact-badge">F6</span>Over <strong>50 tonnes of waste remains uncollected every day</strong>, piling on streets and open land across the district</div>
+    <div class="fact-item"><span class="fact-badge">F7</span>The Shishambara landfill sits beside the <strong>Asan River</strong> — a tributary of the Yamuna. Leachate from the landfill contaminates the river system that flows toward the Ganga</div>
+    <div class="fact-item"><span class="fact-badge">F8</span>Residents near waste dumpsites report <strong>fatigue, headaches, skin disease, and respiratory illness</strong> — environmental health studies confirm elevated risks of birth defects and cancer near unscientific landfills</div>
+    <div class="fact-item"><span class="fact-badge">F9</span>The Waste Warriors Model Ward achieved <strong>source segregation of 20% to 95% in just one year</strong> — citizens themselves then took over and maintained it</div>
+    <div class="fact-item"><span class="fact-badge">F10</span>The Aatmanirbhar MRF (Ward Nathuawala) <strong>diverts 3 tonnes from Shishambara every day at zero cost</strong> to the municipality — fully funded by recyclable sales revenue</div>
+    <div class="fact-item"><span class="fact-badge">F11</span>Waste Warriors Society has collected and processed <strong>304 metric tonnes of dry waste</strong> in Dehradun and sent 262 MT to certified end-recyclers — proving circular economy works at city scale</div>
+    <div class="fact-item"><span class="fact-badge">F12</span>Dehradun entered India's <strong>top 100 cleanest cities</strong> for the first time in 2022 Swachh Survekshan — proof that progress is possible when systems and community align</div>
+  </div>
+
+  <hr>
+  <div class="sec-label">The comparison that hits hardest</div>
+  <div style="background:var(--white);border:1px solid var(--gray-line);border-radius:14px;padding:20px;box-shadow:var(--shadow)">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <div style="text-align:center;padding:16px;background:var(--amber-pale);border-radius:10px">
+        <div style="font-size:11px;font-weight:600;color:#9b3a1f;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Pimpri-Chinchwad</div>
+        <div style="font-size:22px;font-weight:600;color:#7a3020">2× the waste</div>
+        <div style="font-size:12px;color:#9b3a1f;margin-top:4px">of Dehradun daily</div>
+        <div style="font-size:12px;color:#9b3a1f;margin-top:8px">Processes <strong>nearly all of it.</strong><br>Generates electricity from treatment.</div>
+      </div>
+      <div style="text-align:center;padding:16px;background:var(--green-ghost);border-radius:10px">
+        <div style="font-size:11px;font-weight:600;color:var(--green-mid);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Dehradun</div>
+        <div style="font-size:22px;font-weight:600;color:var(--green-deep)">450 MT/day</div>
+        <div style="font-size:12px;color:var(--green-mid);margin-top:4px">generated daily</div>
+        <div style="font-size:12px;color:var(--green-mid);margin-top:8px">Processes only <strong>27% of it.</strong><br>The rest goes to Shishambara.</div>
+      </div>
+    </div>
+    <div style="font-size:12px;color:var(--gray-mid);text-align:center;margin-top:12px;line-height:1.5">Use this comparison without naming it as criticism — as a mirror of what is already possible in Indian cities.</div>
+  </div>
+
+  <hr>
+  <div class="sec-label">On-screen graphics — use these exact lines in the film</div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div style="background:var(--gray-ink);color:var(--white);padding:12px 16px;border-radius:8px;font-size:14px;font-family:monospace;text-align:center">"450 tonnes. Every day. 27% processed."</div>
+    <div style="background:var(--gray-ink);color:var(--white);padding:12px 16px;border-radius:8px;font-size:14px;font-family:monospace;text-align:center">"5 lakh metric tonnes. Sitting at Shishambara. Unprocessed."</div>
+    <div style="background:var(--gray-ink);color:var(--white);padding:12px 16px;border-radius:8px;font-size:14px;font-family:monospace;text-align:center">"40 wards. Zero collection. Dehradun's own citizens."</div>
+    <div style="background:var(--green-deep);color:var(--white);padding:12px 16px;border-radius:8px;font-size:14px;font-family:monospace;text-align:center">"1 ward. 20% → 95% segregation. 1 year. Same city."</div>
+  </div>
+
+</div>
+</div><!-- end facts panel -->
+
+
+<!-- ═══════════════════════════════════════════════ -->
+<!--  TAB 4 — SHOOT PLAN                            -->
+<!-- ═══════════════════════════════════════════════ -->
+<div id="panel-shoot" class="panel">
+<div class="content">
+
+  <div class="overview-grid">
+    <div class="ov-card"><div class="ov-label">Total days</div><div class="ov-value">4 dedicated shoot days</div></div>
+    <div class="ov-card"><div class="ov-label">Drone day</div><div class="ov-value">Day 3 — Shishambara + valley opening + closing</div></div>
+    <div class="ov-card"><div class="ov-label">Critical prep</div><div class="ov-value">Find Ram before Day 1. Spend 1 morning with him first.</div></div>
+    <div class="ov-card"><div class="ov-label">Motif object</div><div class="ov-value">Buy 10 identical plastic wrappers. Shoot in every location.</div></div>
+  </div>
+
+  <!-- Day 1 -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-badge">Day 1</span>
+      <div>
+        <div class="day-title">Scene 1 — Dehradun's beauty + model ward + Ram introduction</div>
+        <div class="day-sub">4:30 AM start · FRI campus, model ward (Nathuawala), Doon School area, clean residential lanes</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="day-slots">
+        <div class="slot">
+          <div class="slot-time">4:30 – 6:30 AM</div>
+          <div class="slot-desc">Pre-dawn beauty shots — Doon Valley from high ground. City waking. Birdsong. Pine trees catching first light. These are your most valuable shots. Take your time.</div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">6:30 – 9:00 AM</div>
+          <div class="slot-desc">FRI building — morning light on facade. Children walking to school. The city's identity. Survey of India campus green cover. Welham or Doon School gates.</div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">9:30 – 12:00</div>
+          <div class="slot-desc">Model ward (Nathuawala) — clean lane, labelled bins, on-time collection. Meet Ram. Follow him on his morning round. Get the clean ward shots and Ram's first appearance in the film.</div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">2:00 – 5:00 PM</div>
+          <div class="slot-desc">MRF facility — sorted recyclables, composting unit, women workers in uniform. The solution shots used in Scene 4 can mostly be gathered today.</div>
+        </div>
+      </div>
+      <div class="tip-box">Day 1 is your lightest emotionally. Use it to build comfort with Ram. If he's relaxed on Day 1, his interview on Day 2 will be honest and powerful.</div>
+    </div>
+  </div>
+
+  <!-- Day 2 -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-badge">Day 2</span>
+      <div>
+        <div class="day-title">Scene 2 & 3 — Street problem + all interviews</div>
+        <div class="day-sub">5:30 AM start · Overflow areas, Paltan Bazaar, Bindal river area, Shishambara (ground only)</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="day-slots">
+        <div class="slot">
+          <div class="slot-time">5:30 – 8:00 AM</div>
+          <div class="slot-desc">Street problem shots — overflowing bins, garbage on pavement, residents placing bags helplessly. The mandi with rotting organic waste. Choked nali with plastic. Natural morning light is perfect here.</div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">8:30 – 11:00 AM</div>
+          <div class="slot-desc">Ram's interview — sit with him at end of his round. Natural light, lavalier mic, his actual pavement. Ask questions from the interview guide. One hour minimum. Do not rush.</div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">12:00 – 3:00 PM</div>
+          <div class="slot-desc">Sunita Ji interview at her home or colony gate. Shopkeeper interview at Paltan Bazaar during quiet afternoon hour. Ragpicker interview through Waste Warriors contact — be respectful, let them lead.</div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">4:00 – 7:00 PM</div>
+          <div class="slot-desc">B-roll pickup — everything you need to cut between interviews. Hands, streets, bins, waste in drains, faces of people walking past garbage. The observational visual language of Scene 3.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 3 DRONE -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-badge">Day 3</span>
+      <span class="drone-chip">Drone Day</span>
+      <div>
+        <div class="day-title">Scene 1 Opening + Scene 2 Shishambara + Scene 4 Closing</div>
+        <div class="day-sub">4:30 AM start · Doon Valley viewpoint, Shishambara landfill (~20 km), Asan wetland</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="day-slots">
+        <div class="slot">
+          <div class="slot-time">4:30 – 7:00 AM</div>
+          <div class="slot-desc">OPENING SHOT: Drone over Doon Valley at golden hour. Himalayas in frame. Pine canopy. Mist in the valley floor. This is the first frame the audience sees — make it extraordinary. Take 8–10 different passes.</div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">8:00 – 11:00 AM</div>
+          <div class="slot-desc">Shishambara — drone first: landfill from directly above (60m, slow rotate), then drift toward Asan River in one continuous move. Ground: Ram at landfill base for scale. Leachate. Fire. Flies.</div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">12:00 – 2:00 PM</div>
+          <div class="slot-desc">Asan wetland from air — plastic debris visible. Then ground level near the river bank — contrast of nature vs. waste contamination. Migratory bird habitat context.</div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">5:00 – 6:30 PM</div>
+          <div class="slot-desc">CLOSING SHOT: Same drone position as morning. But now golden evening light. Ram in the clean ward below, visible as a small figure. The pull-back closing frame. This is the last shot of the film.</div>
+        </div>
+      </div>
+      <div class="tip-box"><strong>Brief the drone operator the night before</strong> with GPS coordinates for: (1) Doon Valley viewpoint, (2) Shishambara centre-point, (3) Asan river proximity pass, (4) Model ward pullback. These are your 4 non-negotiable aerial shots. Everything else is bonus.</div>
+    </div>
+  </div>
+
+  <!-- Day 4 -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-badge">Day 4</span>
+      <div>
+        <div class="day-title">Scene 4 solutions + Shishambara operator interview + pickup shots</div>
+        <div class="day-sub">6:00 AM start · Nathuawala model ward, Shishambara plant, composting demo, closing kitchen shot</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="day-slots">
+        <div class="slot">
+          <div class="slot-time">6:00 – 9:00 AM</div>
+          <div class="slot-desc">Scene 4 model ward morning — clean lane, collection on time, segregated bins, composting unit in action. Women workers smiling. The proof-of-concept visual package.</div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">9:30 – 12:00</div>
+          <div class="slot-desc">Shishambara plant operator interview — ground-level worker, natural environment, no staging. Follow interview guide exactly. Do not record any political comments.</div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">1:00 – 3:00 PM</div>
+          <div class="slot-desc">Hands sequence for Scene 4 — family separating waste in kitchen, child composting on balcony, shopkeeper placing waste in correct bin. The "what you can do" actions shown without narration.</div>
+        </div>
+        <div class="slot">
+          <div class="slot-time">4:30 – 6:30 PM</div>
+          <div class="slot-desc">Ram's closing shot — end of his round, washing hands at tap, sitting on step, looking at his clean lane. Birdsong audible. Hold 5 seconds. This is the emotional anchor of the entire film.</div>
+        </div>
+      </div>
+      <div class="tip-box">After Ram's closing shot, take 30 minutes to shoot any pickup scenes you missed. Then — you are done. The film is in the camera. Now it lives in the edit.</div>
+    </div>
+  </div>
+
+  <hr>
+  <div class="sec-label">The three lines that end the film</div>
+  <div style="background:var(--green-deep);color:var(--white);border-radius:14px;padding:24px;text-align:center;box-shadow:var(--shadow)">
+    <div style="font-size:18px;font-weight:300;line-height:2;letter-spacing:.02em">
+      कचरा अलग करो।<br>
+      सफाई कर्मचारी का सम्मान करो।<br>
+      अपना शहर बचाओ।
+    </div>
+    <div style="font-size:13px;color:rgba(255,255,255,.5);margin-top:12px;font-weight:300">
+      Separate your waste. &nbsp;|&nbsp; Respect your sanitation worker. &nbsp;|&nbsp; Save your city.
+    </div>
+    <div style="font-size:11px;color:var(--green-soft);margin-top:16px">Hold on screen for 8 seconds. White typography on dark fade. No music. Just these words.</div>
+  </div>
+
+</div>
+</div><!-- end shoot panel -->
+
+<script>
+function show(id, el) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
